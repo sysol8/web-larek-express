@@ -1,0 +1,32 @@
+import express from 'express';
+import path from 'path';
+import mongoose from 'mongoose';
+import { errors } from 'celebrate';
+import productRouter from './routes/product.router';
+import orderRouter from './routes/order.router';
+import { DB_ADDRESS, PORT } from './app.config';
+import { errorHandler } from './middlewares/error-handler.middleware';
+import { requestLogger, errorLogger } from './middlewares/logger.middleware';
+
+const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+mongoose.connect(DB_ADDRESS);
+
+app.use(requestLogger);
+
+app.use('/products', productRouter);
+app.use('/orders', orderRouter);
+
+app.use(errorLogger);
+
+app.use(errors());
+
+app.use(errorHandler);
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.listen(PORT, () => {
+  console.log(`Server started on http://localhost:${PORT}`);
+});
