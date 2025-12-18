@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose';
+import { removeImageByPublicUrl } from '../utils/files';
 
 type TImage = {
   fileName: string;
@@ -57,6 +58,13 @@ const productSchema = new Schema(
 );
 
 productSchema.index({ title: 1 }, { unique: true });
+productSchema.post('findOneAndDelete', async (doc) => {
+  if (!doc) return;
+  const { image } = doc;
+  if (typeof image === 'string' && image.startsWith('/images/')) {
+    await removeImageByPublicUrl(image);
+  }
+});
 
 const productModel = model<IProduct>('product', productSchema);
 
