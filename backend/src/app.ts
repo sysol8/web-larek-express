@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import mongoose from 'mongoose';
 import { errors } from 'celebrate';
+import cors from 'cors';
 import productRouter from './routes/product.router';
 import orderRouter from './routes/order.router';
 import { DB_ADDRESS, PORT } from './app.config';
@@ -10,6 +11,8 @@ import { requestLogger, errorLogger } from './middlewares/logger.middleware';
 import uploadRouter from './routes/upload.router';
 
 const app = express();
+
+app.use(cors());
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
