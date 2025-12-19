@@ -9,7 +9,7 @@ export const validateCreateProduct = celebrate({
     }).required(),
     category: Joi.string().required(),
     description: Joi.string().optional(),
-    price: Joi.number().allow(null).optional(), // если не пришло — в схеме будет default: null
+    price: Joi.number().allow(null).optional(),
   }),
 });
 
