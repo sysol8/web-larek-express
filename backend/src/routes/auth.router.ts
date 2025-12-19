@@ -8,12 +8,12 @@ import {
 } from '../controllers/auth.controller';
 import { auth } from '../middlewares/auth.middleware';
 
-const router = Router();
+const authRouter = Router();
 
-router.post('/login', login);
-router.post('/register', register);
-router.get('/token', refreshAccessToken);
-router.get('/logout', logout);
-router.get('/user', auth, getCurrentUser);
+authRouter.post('/login', login);
+authRouter.post('/register', register);
+authRouter.get('/token', refreshAccessToken);
+authRouter.get('/logout', logout);
+authRouter.get('/user', auth, getCurrentUser);
 
-export default router;
+export default authRouter;

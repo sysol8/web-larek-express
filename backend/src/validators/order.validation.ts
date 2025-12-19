@@ -12,3 +12,5 @@ export const validateCreateOrder = celebrate({
     items: Joi.array().items(objectId).min(1).required(),
   }),
 });
+
+export default validateCreateOrder;

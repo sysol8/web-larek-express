@@ -12,3 +12,5 @@ export const validateCreateProduct = celebrate({
     price: Joi.number().allow(null).optional(), // если не пришло — в схеме будет default: null
   }),
 });
+
+export default validateCreateProduct;

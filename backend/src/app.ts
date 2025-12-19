@@ -9,6 +9,7 @@ import { DB_ADDRESS, PORT } from './app.config';
 import { errorHandler } from './middlewares/error-handler.middleware';
 import { requestLogger, errorLogger } from './middlewares/logger.middleware';
 import uploadRouter from './routes/upload.router';
+import authRouter from './routes/auth.router';
 
 const app = express();
 
@@ -21,6 +22,7 @@ mongoose.connect(DB_ADDRESS);
 
 app.use(requestLogger);
 
+app.use('/auth', authRouter);
 app.use('/products', productRouter);
 app.use('/orders', orderRouter);
 app.use('/upload', uploadRouter);
@@ -34,5 +36,5 @@ app.use(errorHandler);
 app.use('/images', express.static(path.resolve(process.cwd(), 'uploads', 'images')));
 app.use(express.static(path.join(__dirname, 'public')));
 app.listen(PORT, () => {
-  console.log(`Server started on http://localhost:${PORT}`);
+  // console.log(`Server started on http://localhost:${PORT}`);
 });

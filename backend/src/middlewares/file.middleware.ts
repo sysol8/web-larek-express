@@ -13,6 +13,7 @@ export const ALLOWED_MIME_TYPES = [
   'image/jpeg',
   'image/webp',
   'image/gif',
+  'image/svg+xml',
 ] as const;
 
 type AllowedMime = (typeof ALLOWED_MIME_TYPES)[number];
@@ -22,6 +23,7 @@ const MIME_TO_EXT: Record<AllowedMime, string> = {
   'image/jpeg': '.jpg',
   'image/webp': '.webp',
   'image/gif': '.gif',
+  'image/svg+xml': '.svg',
 };
 
 function isAllowedMime(mime: string): mime is AllowedMime {

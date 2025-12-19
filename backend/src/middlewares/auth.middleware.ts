@@ -23,7 +23,7 @@ export function auth(req: AuthRequest, _res: Response, next: NextFunction) {
 
     req.userId = payload._id;
     return next();
-  } catch {
-    return next(new UnauthorizedError());
+  } catch (error) {
+    return next(new UnauthorizedError((error as Error).message));
   }
 }

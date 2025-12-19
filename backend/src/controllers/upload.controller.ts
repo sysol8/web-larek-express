@@ -16,3 +16,5 @@ export async function uploadFile(req: Request, res: Response, next: NextFunction
     return next(e);
   }
 }
+
+export default uploadFile;

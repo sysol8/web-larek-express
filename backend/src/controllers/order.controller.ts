@@ -4,6 +4,7 @@ import { faker } from '@faker-js/faker';
 import productModel from '../models/product.model';
 import { BadRequestError } from '../errors/bad-request.error';
 
+/*
 type Payment = 'card' | 'online';
 
 interface IOrder {
@@ -13,7 +14,7 @@ interface IOrder {
   address: string;
   total: number;
   items: string[];
-}
+} */
 
 const isEmail = (value: unknown): value is string => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -82,3 +83,5 @@ export async function create(req: Request, res: Response, next: NextFunction) {
     return next(new Error('Неизвестная ошибка'));
   }
 }
+
+export default create;
