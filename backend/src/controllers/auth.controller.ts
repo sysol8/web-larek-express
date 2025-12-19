@@ -32,10 +32,6 @@ const refreshCookie = {
   } as CookieOptions,
 };
 
-function isEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
 function createTokens(userId: string) {
   const accessToken = jwt.sign(
     { _id: userId },
@@ -53,7 +49,6 @@ function createTokens(userId: string) {
 export async function getCurrentUser(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const { userId } = req;
-    if (!userId) return next(new UnauthorizedError());
 
     if (!isValidObjectId(userId)) return next(new BadRequestError('Некорректный id пользователя'));
 
@@ -94,22 +89,9 @@ export async function login(req: Request, res: Response, next: NextFunction) {
 }
 
 export async function register(req: Request, res: Response, next: NextFunction) {
-  const { name, email, password } = req.body;
-
-  if (!email || !password) {
-    return next(new BadRequestError('Логин и пароль обязательны'));
-  }
-  if (!isEmail(email)) {
-    return next(new BadRequestError('Некорректный email'));
-  }
-  if (typeof password !== 'string' || password.length < 6) {
-    return next(new BadRequestError('Некорректный формат пароля'));
-  }
-  if (name && (name.length < 2 || name.length > 30)) {
-    return next(new BadRequestError('Некорректный формат имени'));
-  }
-
   try {
+    const { name, email, password } = req.body;
+
     const hash = await bcrypt.hash(password, 10);
 
     const user = await userModel.create({
